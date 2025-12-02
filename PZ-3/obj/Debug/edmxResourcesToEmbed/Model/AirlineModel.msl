@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище AirlineModelContainer" CdmEntityContainer="AirlineEntities1">
+    <EntitySetMapping Name="Airplane">
+      <EntityTypeMapping TypeName="AirlineModel.Airplane">
+        <MappingFragment StoreEntitySet="Airplane">
+          <ScalarProperty Name="AirplaneID" ColumnName="AirplaneID" />
+          <ScalarProperty Name="Model" ColumnName="Model" />
+          <ScalarProperty Name="Vmestimost" ColumnName="Vmestimost" />
+          <ScalarProperty Name="StatusAirplaneID" ColumnName="StatusAirplaneID" />
+          <ScalarProperty Name="GodVihoda" ColumnName="GodVihoda" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Airport">
+      <EntityTypeMapping TypeName="AirlineModel.Airport">
+        <MappingFragment StoreEntitySet="Airport">
+          <ScalarProperty Name="AirportID" ColumnName="AirportID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Bronirovanie">
+      <EntityTypeMapping TypeName="AirlineModel.Bronirovanie">
+        <MappingFragment StoreEntitySet="Bronirovanie">
+          <ScalarProperty Name="BronirovanieID" ColumnName="BronirovanieID" />
+          <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+          <ScalarProperty Name="FlightID" ColumnName="FlightID" />
+          <ScalarProperty Name="DataBronirovanie" ColumnName="DataBronirovanie" />
+          <ScalarProperty Name="StatusBronirovanieID" ColumnName="StatusBronirovanieID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Client">
+      <EntityTypeMapping TypeName="AirlineModel.Client">
+        <MappingFragment StoreEntitySet="Client">
+          <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+          <ScalarProperty Name="NomerPassport" ColumnName="NomerPassport" />
+          <ScalarProperty Name="SeriaPassport" ColumnName="SeriaPassport" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="SkidkaID" ColumnName="SkidkaID" />
+          <ScalarProperty Name="UserAccID" ColumnName="UserAccID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Crew">
+      <EntityTypeMapping TypeName="AirlineModel.Crew">
+        <MappingFragment StoreEntitySet="Crew">
+          <ScalarProperty Name="CrewID" ColumnName="CrewID" />
+          <ScalarProperty Name="SotrudnikiID" ColumnName="SotrudnikiID" />
+          <ScalarProperty Name="FlightID" ColumnName="FlightID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EmailNotification">
+      <EntityTypeMapping TypeName="AirlineModel.EmailNotification">
+        <MappingFragment StoreEntitySet="EmailNotification">
+          <ScalarProperty Name="EmailNotificationID" ColumnName="EmailNotificationID" />
+          <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+          <ScalarProperty Name="Tema" ColumnName="Tema" />
+          <ScalarProperty Name="DataOtpravki" ColumnName="DataOtpravki" />
+          <ScalarProperty Name="EmailNotificationTypeID" ColumnName="EmailNotificationTypeID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EmailNotificationType">
+      <EntityTypeMapping TypeName="AirlineModel.EmailNotificationType">
+        <MappingFragment StoreEntitySet="EmailNotificationType">
+          <ScalarProperty Name="EmailNotificationTypeID" ColumnName="EmailNotificationTypeID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Flight">
+      <EntityTypeMapping TypeName="AirlineModel.Flight">
+        <MappingFragment StoreEntitySet="Flight">
+          <ScalarProperty Name="FlightID" ColumnName="FlightID" />
+          <ScalarProperty Name="RouteID" ColumnName="RouteID" />
+          <ScalarProperty Name="AirplaneID" ColumnName="AirplaneID" />
+          <ScalarProperty Name="FlightNumber" ColumnName="FlightNumber" />
+          <ScalarProperty Name="RaspisanieFlightID" ColumnName="RaspisanieFlightID" />
+          <ScalarProperty Name="StatusFlightID" ColumnName="StatusFlightID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MethodPayment">
+      <EntityTypeMapping TypeName="AirlineModel.MethodPayment">
+        <MappingFragment StoreEntitySet="MethodPayment">
+          <ScalarProperty Name="MethodPaymentID" ColumnName="MethodPaymentID" />
+          <ScalarProperty Name="Nalichka" ColumnName="Nalichka" />
+          <ScalarProperty Name="Beznalichka" ColumnName="Beznalichka" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NameTypeSkidka">
+      <EntityTypeMapping TypeName="AirlineModel.NameTypeSkidka">
+        <MappingFragment StoreEntitySet="NameTypeSkidka">
+          <ScalarProperty Name="NameTypeSkidkaID" ColumnName="NameTypeSkidkaID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Oborudovanie">
+      <EntityTypeMapping TypeName="AirlineModel.Oborudovanie">
+        <MappingFragment StoreEntitySet="Oborudovanie">
+          <ScalarProperty Name="OborudovanieID" ColumnName="OborudovanieID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Condition" ColumnName="Condition" />
+          <ScalarProperty Name="DataInstall" ColumnName="DataInstall" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ObsluzhAirplane">
+      <EntityTypeMapping TypeName="AirlineModel.ObsluzhAirplane">
+        <MappingFragment StoreEntitySet="ObsluzhAirplane">
+          <ScalarProperty Name="ObsluzhAirplaneID" ColumnName="ObsluzhAirplaneID" />
+          <ScalarProperty Name="AirplaneID" ColumnName="AirplaneID" />
+          <ScalarProperty Name="Data" ColumnName="Data" />
+          <ScalarProperty Name="TypeObsluzhAirplaneID" ColumnName="TypeObsluzhAirplaneID" />
+          <ScalarProperty Name="Result" ColumnName="Result" />
+          <ScalarProperty Name="SotrudnikiID" ColumnName="SotrudnikiID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ObsluzivaneOborudovania">
+      <EntityTypeMapping TypeName="AirlineModel.ObsluzivaneOborudovania">
+        <MappingFragment StoreEntitySet="ObsluzivaneOborudovania">
+          <ScalarProperty Name="ObsluzivaneOborudovaniaID" ColumnName="ObsluzivaneOborudovaniaID" />
+          <ScalarProperty Name="ObsluzhAirplaneID" ColumnName="ObsluzhAirplaneID" />
+          <ScalarProperty Name="OborudovanieID" ColumnName="OborudovanieID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Payment">
+      <EntityTypeMapping TypeName="AirlineModel.Payment">
+        <MappingFragment StoreEntitySet="Payment">
+          <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+          <ScalarProperty Name="TicketID" ColumnName="TicketID" />
+          <ScalarProperty Name="Summa" ColumnName="Summa" />
+          <ScalarProperty Name="MethodPaymentID" ColumnName="MethodPaymentID" />
+          <ScalarProperty Name="DataOplat" ColumnName="DataOplat" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RaspisanieFlight">
+      <EntityTypeMapping TypeName="AirlineModel.RaspisanieFlight">
+        <MappingFragment StoreEntitySet="RaspisanieFlight">
+          <ScalarProperty Name="RaspisanieFlightID" ColumnName="RaspisanieFlightID" />
+          <ScalarProperty Name="VremVileta" ColumnName="VremVileta" />
+          <ScalarProperty Name="VremPoleta" ColumnName="VremPoleta" />
+          <ScalarProperty Name="DataVileta" ColumnName="DataVileta" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Route">
+      <EntityTypeMapping TypeName="AirlineModel.Route">
+        <MappingFragment StoreEntitySet="Route">
+          <ScalarProperty Name="RouteID" ColumnName="RouteID" />
+          <ScalarProperty Name="AirportViletaID" ColumnName="AirportViletaID" />
+          <ScalarProperty Name="AirportPriletaID" ColumnName="AirportPriletaID" />
+          <ScalarProperty Name="DistanceKM" ColumnName="DistanceKM" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Skidka">
+      <EntityTypeMapping TypeName="AirlineModel.Skidka">
+        <MappingFragment StoreEntitySet="Skidka">
+          <ScalarProperty Name="SkidkaID" ColumnName="SkidkaID" />
+          <ScalarProperty Name="NameTypeSkidkaID" ColumnName="NameTypeSkidkaID" />
+          <ScalarProperty Name="Percent" ColumnName="Percent" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Sotrudniki">
+      <EntityTypeMapping TypeName="AirlineModel.Sotrudniki">
+        <MappingFragment StoreEntitySet="Sotrudniki">
+          <ScalarProperty Name="SotrudnikiID" ColumnName="SotrudnikiID" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+          <ScalarProperty Name="SotrudnikiPositionID" ColumnName="SotrudnikiPositionID" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="UserAccID" ColumnName="UserAccID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SotrudnikiPosition">
+      <EntityTypeMapping TypeName="AirlineModel.SotrudnikiPosition">
+        <MappingFragment StoreEntitySet="SotrudnikiPosition">
+          <ScalarProperty Name="SotrudnikiPositionID" ColumnName="SotrudnikiPositionID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StatistikaProdaz">
+      <EntityTypeMapping TypeName="AirlineModel.StatistikaProdaz">
+        <MappingFragment StoreEntitySet="StatistikaProdaz">
+          <ScalarProperty Name="StatistikaProdazID" ColumnName="StatistikaProdazID" />
+          <ScalarProperty Name="FlightID" ColumnName="FlightID" />
+          <ScalarProperty Name="KolvoProdBilet" ColumnName="KolvoProdBilet" />
+          <ScalarProperty Name="Dohod" ColumnName="Dohod" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StatusAirplane">
+      <EntityTypeMapping TypeName="AirlineModel.StatusAirplane">
+        <MappingFragment StoreEntitySet="StatusAirplane">
+          <ScalarProperty Name="StatusAirplaneID" ColumnName="StatusAirplaneID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StatusBronirovanie">
+      <EntityTypeMapping TypeName="AirlineModel.StatusBronirovanie">
+        <MappingFragment StoreEntitySet="StatusBronirovanie">
+          <ScalarProperty Name="StatusBronirovanieID" ColumnName="StatusBronirovanieID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StatusFlight">
+      <EntityTypeMapping TypeName="AirlineModel.StatusFlight">
+        <MappingFragment StoreEntitySet="StatusFlight">
+          <ScalarProperty Name="StatusFlightID" ColumnName="StatusFlightID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sysdiagrams">
+      <EntityTypeMapping TypeName="AirlineModel.sysdiagrams">
+        <MappingFragment StoreEntitySet="sysdiagrams">
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+          <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+          <ScalarProperty Name="version" ColumnName="version" />
+          <ScalarProperty Name="definition" ColumnName="definition" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Ticket">
+      <EntityTypeMapping TypeName="AirlineModel.Ticket">
+        <MappingFragment StoreEntitySet="Ticket">
+          <ScalarProperty Name="TicketID" ColumnName="TicketID" />
+          <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+          <ScalarProperty Name="FlightID" ColumnName="FlightID" />
+          <ScalarProperty Name="NumberResa" ColumnName="NumberResa" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="DataPokupki" ColumnName="DataPokupki" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TypeObsluzhAirplane">
+      <EntityTypeMapping TypeName="AirlineModel.TypeObsluzhAirplane">
+        <MappingFragment StoreEntitySet="TypeObsluzhAirplane">
+          <ScalarProperty Name="TypeObsluzhAirplaneID" ColumnName="TypeObsluzhAirplaneID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserAcc">
+      <EntityTypeMapping TypeName="AirlineModel.UserAcc">
+        <MappingFragment StoreEntitySet="UserAcc">
+          <ScalarProperty Name="UserAccID" ColumnName="UserAccID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

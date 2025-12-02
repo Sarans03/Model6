@@ -1,0 +1,792 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="AirlineModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Airplane">
+    <Key>
+      <PropertyRef Name="AirplaneID" />
+    </Key>
+    <Property Name="AirplaneID" Type="Int32" Nullable="false" />
+    <Property Name="Model" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Vmestimost" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="StatusAirplaneID" Type="Int32" Nullable="false" />
+    <Property Name="GodVihoda" Type="DateTime" Nullable="false" Precision="0" />
+    <NavigationProperty Name="StatusAirplane" Relationship="Self.FK_Airplane_StatusAirplane" FromRole="Airplane" ToRole="StatusAirplane" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK_Flight_Airplane" FromRole="Airplane" ToRole="Flight" />
+    <NavigationProperty Name="ObsluzhAirplane" Relationship="Self.FK_ObsluzhAirplane_Airplane" FromRole="Airplane" ToRole="ObsluzhAirplane" />
+  </EntityType>
+  <EntityType Name="Airport">
+    <Key>
+      <PropertyRef Name="AirportID" />
+    </Key>
+    <Property Name="AirportID" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Country" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Route" Relationship="Self.FK_Route_Airport" FromRole="Airport" ToRole="Route" />
+    <NavigationProperty Name="Route1" Relationship="Self.FK_Route_Airport1" FromRole="Airport" ToRole="Route" />
+  </EntityType>
+  <EntityType Name="Bronirovanie">
+    <Key>
+      <PropertyRef Name="BronirovanieID" />
+    </Key>
+    <Property Name="BronirovanieID" Type="Int32" Nullable="false" />
+    <Property Name="ClientID" Type="Int32" Nullable="false" />
+    <Property Name="FlightID" Type="Int32" Nullable="false" />
+    <Property Name="DataBronirovanie" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="StatusBronirovanieID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Client" Relationship="Self.FK_Bronirovanie_Client" FromRole="Bronirovanie" ToRole="Client" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK_Bronirovanie_Flight" FromRole="Bronirovanie" ToRole="Flight" />
+    <NavigationProperty Name="StatusBronirovanie" Relationship="Self.FK_Bronirovanie_StatusBronirovanie" FromRole="Bronirovanie" ToRole="StatusBronirovanie" />
+  </EntityType>
+  <EntityType Name="Client">
+    <Key>
+      <PropertyRef Name="ClientID" />
+    </Key>
+    <Property Name="ClientID" Type="Int32" Nullable="false" />
+    <Property Name="Surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="NomerPassport" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SeriaPassport" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SkidkaID" Type="Int32" Nullable="false" />
+    <Property Name="UserAccID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Bronirovanie" Relationship="Self.FK_Bronirovanie_Client" FromRole="Client" ToRole="Bronirovanie" />
+    <NavigationProperty Name="Skidka" Relationship="Self.FK_Client_Skidka" FromRole="Client" ToRole="Skidka" />
+    <NavigationProperty Name="UserAcc" Relationship="Self.FK_Client_UserAcc" FromRole="Client" ToRole="UserAcc" />
+    <NavigationProperty Name="EmailNotification" Relationship="Self.FK_EmailNotification_Client" FromRole="Client" ToRole="EmailNotification" />
+    <NavigationProperty Name="Ticket" Relationship="Self.FK_Ticket_Client" FromRole="Client" ToRole="Ticket" />
+  </EntityType>
+  <EntityType Name="Crew">
+    <Key>
+      <PropertyRef Name="CrewID" />
+    </Key>
+    <Property Name="CrewID" Type="Int32" Nullable="false" />
+    <Property Name="SotrudnikiID" Type="Int32" Nullable="false" />
+    <Property Name="FlightID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK_Crew_Flight" FromRole="Crew" ToRole="Flight" />
+    <NavigationProperty Name="Sotrudniki" Relationship="Self.FK_Crew_Sotrudniki" FromRole="Crew" ToRole="Sotrudniki" />
+  </EntityType>
+  <EntityType Name="EmailNotification">
+    <Key>
+      <PropertyRef Name="EmailNotificationID" />
+    </Key>
+    <Property Name="EmailNotificationID" Type="Int32" Nullable="false" />
+    <Property Name="ClientID" Type="Int32" Nullable="false" />
+    <Property Name="Tema" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DataOtpravki" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="EmailNotificationTypeID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Client" Relationship="Self.FK_EmailNotification_Client" FromRole="EmailNotification" ToRole="Client" />
+    <NavigationProperty Name="EmailNotificationType" Relationship="Self.FK_EmailNotification_EmailNotificationType" FromRole="EmailNotification" ToRole="EmailNotificationType" />
+  </EntityType>
+  <EntityType Name="EmailNotificationType">
+    <Key>
+      <PropertyRef Name="EmailNotificationTypeID" />
+    </Key>
+    <Property Name="EmailNotificationTypeID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="EmailNotification" Relationship="Self.FK_EmailNotification_EmailNotificationType" FromRole="EmailNotificationType" ToRole="EmailNotification" />
+  </EntityType>
+  <EntityType Name="Flight">
+    <Key>
+      <PropertyRef Name="FlightID" />
+    </Key>
+    <Property Name="FlightID" Type="Int32" Nullable="false" />
+    <Property Name="RouteID" Type="Int32" Nullable="false" />
+    <Property Name="AirplaneID" Type="Int32" Nullable="false" />
+    <Property Name="FlightNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="RaspisanieFlightID" Type="Int32" Nullable="false" />
+    <Property Name="StatusFlightID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Airplane" Relationship="Self.FK_Flight_Airplane" FromRole="Flight" ToRole="Airplane" />
+    <NavigationProperty Name="Bronirovanie" Relationship="Self.FK_Bronirovanie_Flight" FromRole="Flight" ToRole="Bronirovanie" />
+    <NavigationProperty Name="Crew" Relationship="Self.FK_Crew_Flight" FromRole="Flight" ToRole="Crew" />
+    <NavigationProperty Name="RaspisanieFlight" Relationship="Self.FK_Flight_RaspisanieFlight" FromRole="Flight" ToRole="RaspisanieFlight" />
+    <NavigationProperty Name="Route" Relationship="Self.FK_Flight_Route" FromRole="Flight" ToRole="Route" />
+    <NavigationProperty Name="StatusFlight" Relationship="Self.FK_Flight_StatusFlight" FromRole="Flight" ToRole="StatusFlight" />
+    <NavigationProperty Name="StatistikaProdaz" Relationship="Self.FK_StatistikaProdaz_Flight" FromRole="Flight" ToRole="StatistikaProdaz" />
+    <NavigationProperty Name="Ticket" Relationship="Self.FK_Ticket_Flight" FromRole="Flight" ToRole="Ticket" />
+  </EntityType>
+  <EntityType Name="MethodPayment">
+    <Key>
+      <PropertyRef Name="MethodPaymentID" />
+    </Key>
+    <Property Name="MethodPaymentID" Type="Int32" Nullable="false" />
+    <Property Name="Nalichka" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Beznalichka" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Payment" Relationship="Self.FK_Payment_MethodPayment" FromRole="MethodPayment" ToRole="Payment" />
+  </EntityType>
+  <EntityType Name="NameTypeSkidka">
+    <Key>
+      <PropertyRef Name="NameTypeSkidkaID" />
+    </Key>
+    <Property Name="NameTypeSkidkaID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Skidka" Relationship="Self.FK_Skidka_NameTypeSkidka" FromRole="NameTypeSkidka" ToRole="Skidka" />
+  </EntityType>
+  <EntityType Name="Oborudovanie">
+    <Key>
+      <PropertyRef Name="OborudovanieID" />
+    </Key>
+    <Property Name="OborudovanieID" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Condition" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DataInstall" Type="DateTime" Nullable="false" Precision="0" />
+    <NavigationProperty Name="ObsluzivaneOborudovania" Relationship="Self.FK_ObsluzivaneOborudovania_Oborudovanie" FromRole="Oborudovanie" ToRole="ObsluzivaneOborudovania" />
+  </EntityType>
+  <EntityType Name="ObsluzhAirplane">
+    <Key>
+      <PropertyRef Name="ObsluzhAirplaneID" />
+    </Key>
+    <Property Name="ObsluzhAirplaneID" Type="Int32" Nullable="false" />
+    <Property Name="AirplaneID" Type="Int32" Nullable="false" />
+    <Property Name="Data" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="TypeObsluzhAirplaneID" Type="Int32" Nullable="false" />
+    <Property Name="Result" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SotrudnikiID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Airplane" Relationship="Self.FK_ObsluzhAirplane_Airplane" FromRole="ObsluzhAirplane" ToRole="Airplane" />
+    <NavigationProperty Name="Sotrudniki" Relationship="Self.FK_ObsluzhAirplane_Sotrudniki" FromRole="ObsluzhAirplane" ToRole="Sotrudniki" />
+    <NavigationProperty Name="TypeObsluzhAirplane" Relationship="Self.FK_ObsluzhAirplane_TypeObsluzhAirplane" FromRole="ObsluzhAirplane" ToRole="TypeObsluzhAirplane" />
+    <NavigationProperty Name="ObsluzivaneOborudovania" Relationship="Self.FK_ObsluzivaneOborudovania_ObsluzhAirplane" FromRole="ObsluzhAirplane" ToRole="ObsluzivaneOborudovania" />
+  </EntityType>
+  <EntityType Name="ObsluzivaneOborudovania">
+    <Key>
+      <PropertyRef Name="ObsluzivaneOborudovaniaID" />
+    </Key>
+    <Property Name="ObsluzivaneOborudovaniaID" Type="Int32" Nullable="false" />
+    <Property Name="ObsluzhAirplaneID" Type="Int32" Nullable="false" />
+    <Property Name="OborudovanieID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Oborudovanie" Relationship="Self.FK_ObsluzivaneOborudovania_Oborudovanie" FromRole="ObsluzivaneOborudovania" ToRole="Oborudovanie" />
+    <NavigationProperty Name="ObsluzhAirplane" Relationship="Self.FK_ObsluzivaneOborudovania_ObsluzhAirplane" FromRole="ObsluzivaneOborudovania" ToRole="ObsluzhAirplane" />
+  </EntityType>
+  <EntityType Name="Payment">
+    <Key>
+      <PropertyRef Name="PaymentID" />
+    </Key>
+    <Property Name="PaymentID" Type="Int32" Nullable="false" />
+    <Property Name="TicketID" Type="Int32" Nullable="false" />
+    <Property Name="Summa" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MethodPaymentID" Type="Int32" Nullable="false" />
+    <Property Name="DataOplat" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="MethodPayment" Relationship="Self.FK_Payment_MethodPayment" FromRole="Payment" ToRole="MethodPayment" />
+    <NavigationProperty Name="Ticket" Relationship="Self.FK_Payment_Ticket" FromRole="Payment" ToRole="Ticket" />
+  </EntityType>
+  <EntityType Name="RaspisanieFlight">
+    <Key>
+      <PropertyRef Name="RaspisanieFlightID" />
+    </Key>
+    <Property Name="RaspisanieFlightID" Type="Int32" Nullable="false" />
+    <Property Name="VremVileta" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="VremPoleta" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DataVileta" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK_Flight_RaspisanieFlight" FromRole="RaspisanieFlight" ToRole="Flight" />
+  </EntityType>
+  <EntityType Name="Route">
+    <Key>
+      <PropertyRef Name="RouteID" />
+    </Key>
+    <Property Name="RouteID" Type="Int32" Nullable="false" />
+    <Property Name="AirportViletaID" Type="Int32" Nullable="false" />
+    <Property Name="AirportPriletaID" Type="Int32" Nullable="false" />
+    <Property Name="DistanceKM" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Airport" Relationship="Self.FK_Route_Airport" FromRole="Route" ToRole="Airport" />
+    <NavigationProperty Name="Airport1" Relationship="Self.FK_Route_Airport1" FromRole="Route" ToRole="Airport" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK_Flight_Route" FromRole="Route" ToRole="Flight" />
+  </EntityType>
+  <EntityType Name="Skidka">
+    <Key>
+      <PropertyRef Name="SkidkaID" />
+    </Key>
+    <Property Name="SkidkaID" Type="Int32" Nullable="false" />
+    <Property Name="NameTypeSkidkaID" Type="Int32" Nullable="false" />
+    <Property Name="Percent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Client" Relationship="Self.FK_Client_Skidka" FromRole="Skidka" ToRole="Client" />
+    <NavigationProperty Name="NameTypeSkidka" Relationship="Self.FK_Skidka_NameTypeSkidka" FromRole="Skidka" ToRole="NameTypeSkidka" />
+  </EntityType>
+  <EntityType Name="Sotrudniki">
+    <Key>
+      <PropertyRef Name="SotrudnikiID" />
+    </Key>
+    <Property Name="SotrudnikiID" Type="Int32" Nullable="false" />
+    <Property Name="Surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SotrudnikiPositionID" Type="Int32" Nullable="false" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="UserAccID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Crew" Relationship="Self.FK_Crew_Sotrudniki" FromRole="Sotrudniki" ToRole="Crew" />
+    <NavigationProperty Name="ObsluzhAirplane" Relationship="Self.FK_ObsluzhAirplane_Sotrudniki" FromRole="Sotrudniki" ToRole="ObsluzhAirplane" />
+    <NavigationProperty Name="SotrudnikiPosition" Relationship="Self.FK_Sotrudniki_SotrudnikiPosition" FromRole="Sotrudniki" ToRole="SotrudnikiPosition" />
+    <NavigationProperty Name="UserAcc" Relationship="Self.FK_Sotrudniki_UserAcc" FromRole="Sotrudniki" ToRole="UserAcc" />
+  </EntityType>
+  <EntityType Name="SotrudnikiPosition">
+    <Key>
+      <PropertyRef Name="SotrudnikiPositionID" />
+    </Key>
+    <Property Name="SotrudnikiPositionID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Sotrudniki" Relationship="Self.FK_Sotrudniki_SotrudnikiPosition" FromRole="SotrudnikiPosition" ToRole="Sotrudniki" />
+  </EntityType>
+  <EntityType Name="StatistikaProdaz">
+    <Key>
+      <PropertyRef Name="StatistikaProdazID" />
+    </Key>
+    <Property Name="StatistikaProdazID" Type="Int32" Nullable="false" />
+    <Property Name="FlightID" Type="Int32" Nullable="false" />
+    <Property Name="KolvoProdBilet" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Dohod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK_StatistikaProdaz_Flight" FromRole="StatistikaProdaz" ToRole="Flight" />
+  </EntityType>
+  <EntityType Name="StatusAirplane">
+    <Key>
+      <PropertyRef Name="StatusAirplaneID" />
+    </Key>
+    <Property Name="StatusAirplaneID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Airplane" Relationship="Self.FK_Airplane_StatusAirplane" FromRole="StatusAirplane" ToRole="Airplane" />
+  </EntityType>
+  <EntityType Name="StatusBronirovanie">
+    <Key>
+      <PropertyRef Name="StatusBronirovanieID" />
+    </Key>
+    <Property Name="StatusBronirovanieID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Bronirovanie" Relationship="Self.FK_Bronirovanie_StatusBronirovanie" FromRole="StatusBronirovanie" ToRole="Bronirovanie" />
+  </EntityType>
+  <EntityType Name="StatusFlight">
+    <Key>
+      <PropertyRef Name="StatusFlightID" />
+    </Key>
+    <Property Name="StatusFlightID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK_Flight_StatusFlight" FromRole="StatusFlight" ToRole="Flight" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="Ticket">
+    <Key>
+      <PropertyRef Name="TicketID" />
+    </Key>
+    <Property Name="TicketID" Type="Int32" Nullable="false" />
+    <Property Name="ClientID" Type="Int32" Nullable="false" />
+    <Property Name="FlightID" Type="Int32" Nullable="false" />
+    <Property Name="NumberResa" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Price" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DataPokupki" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Client" Relationship="Self.FK_Ticket_Client" FromRole="Ticket" ToRole="Client" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK_Ticket_Flight" FromRole="Ticket" ToRole="Flight" />
+    <NavigationProperty Name="Payment" Relationship="Self.FK_Payment_Ticket" FromRole="Ticket" ToRole="Payment" />
+  </EntityType>
+  <EntityType Name="TypeObsluzhAirplane">
+    <Key>
+      <PropertyRef Name="TypeObsluzhAirplaneID" />
+    </Key>
+    <Property Name="TypeObsluzhAirplaneID" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="ObsluzhAirplane" Relationship="Self.FK_ObsluzhAirplane_TypeObsluzhAirplane" FromRole="TypeObsluzhAirplane" ToRole="ObsluzhAirplane" />
+  </EntityType>
+  <EntityType Name="UserAcc">
+    <Key>
+      <PropertyRef Name="UserAccID" />
+    </Key>
+    <Property Name="UserAccID" Type="Int32" Nullable="false" />
+    <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="PasswordHash" Type="String" MaxLength="64" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Client" Relationship="Self.FK_Client_UserAcc" FromRole="UserAcc" ToRole="Client" />
+    <NavigationProperty Name="Sotrudniki" Relationship="Self.FK_Sotrudniki_UserAcc" FromRole="UserAcc" ToRole="Sotrudniki" />
+  </EntityType>
+  <Association Name="FK_Airplane_StatusAirplane">
+    <End Role="StatusAirplane" Type="Self.StatusAirplane" Multiplicity="1" />
+    <End Role="Airplane" Type="Self.Airplane" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="StatusAirplane">
+        <PropertyRef Name="StatusAirplaneID" />
+      </Principal>
+      <Dependent Role="Airplane">
+        <PropertyRef Name="StatusAirplaneID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Flight_Airplane">
+    <End Role="Airplane" Type="Self.Airplane" Multiplicity="1" />
+    <End Role="Flight" Type="Self.Flight" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Airplane">
+        <PropertyRef Name="AirplaneID" />
+      </Principal>
+      <Dependent Role="Flight">
+        <PropertyRef Name="AirplaneID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ObsluzhAirplane_Airplane">
+    <End Role="Airplane" Type="Self.Airplane" Multiplicity="1" />
+    <End Role="ObsluzhAirplane" Type="Self.ObsluzhAirplane" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Airplane">
+        <PropertyRef Name="AirplaneID" />
+      </Principal>
+      <Dependent Role="ObsluzhAirplane">
+        <PropertyRef Name="AirplaneID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Route_Airport">
+    <End Role="Airport" Type="Self.Airport" Multiplicity="1" />
+    <End Role="Route" Type="Self.Route" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Airport">
+        <PropertyRef Name="AirportID" />
+      </Principal>
+      <Dependent Role="Route">
+        <PropertyRef Name="AirportViletaID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Route_Airport1">
+    <End Role="Airport" Type="Self.Airport" Multiplicity="1" />
+    <End Role="Route" Type="Self.Route" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Airport">
+        <PropertyRef Name="AirportID" />
+      </Principal>
+      <Dependent Role="Route">
+        <PropertyRef Name="AirportPriletaID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Bronirovanie_Client">
+    <End Role="Client" Type="Self.Client" Multiplicity="1" />
+    <End Role="Bronirovanie" Type="Self.Bronirovanie" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Client">
+        <PropertyRef Name="ClientID" />
+      </Principal>
+      <Dependent Role="Bronirovanie">
+        <PropertyRef Name="ClientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Bronirovanie_Flight">
+    <End Role="Flight" Type="Self.Flight" Multiplicity="1" />
+    <End Role="Bronirovanie" Type="Self.Bronirovanie" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flight">
+        <PropertyRef Name="FlightID" />
+      </Principal>
+      <Dependent Role="Bronirovanie">
+        <PropertyRef Name="FlightID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Bronirovanie_StatusBronirovanie">
+    <End Role="StatusBronirovanie" Type="Self.StatusBronirovanie" Multiplicity="1" />
+    <End Role="Bronirovanie" Type="Self.Bronirovanie" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="StatusBronirovanie">
+        <PropertyRef Name="StatusBronirovanieID" />
+      </Principal>
+      <Dependent Role="Bronirovanie">
+        <PropertyRef Name="StatusBronirovanieID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Client_Skidka">
+    <End Role="Skidka" Type="Self.Skidka" Multiplicity="1" />
+    <End Role="Client" Type="Self.Client" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Skidka">
+        <PropertyRef Name="SkidkaID" />
+      </Principal>
+      <Dependent Role="Client">
+        <PropertyRef Name="SkidkaID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Client_UserAcc">
+    <End Role="UserAcc" Type="Self.UserAcc" Multiplicity="1" />
+    <End Role="Client" Type="Self.Client" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UserAcc">
+        <PropertyRef Name="UserAccID" />
+      </Principal>
+      <Dependent Role="Client">
+        <PropertyRef Name="UserAccID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EmailNotification_Client">
+    <End Role="Client" Type="Self.Client" Multiplicity="1" />
+    <End Role="EmailNotification" Type="Self.EmailNotification" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Client">
+        <PropertyRef Name="ClientID" />
+      </Principal>
+      <Dependent Role="EmailNotification">
+        <PropertyRef Name="ClientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_Client">
+    <End Role="Client" Type="Self.Client" Multiplicity="1" />
+    <End Role="Ticket" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Client">
+        <PropertyRef Name="ClientID" />
+      </Principal>
+      <Dependent Role="Ticket">
+        <PropertyRef Name="ClientID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Crew_Flight">
+    <End Role="Flight" Type="Self.Flight" Multiplicity="1" />
+    <End Role="Crew" Type="Self.Crew" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flight">
+        <PropertyRef Name="FlightID" />
+      </Principal>
+      <Dependent Role="Crew">
+        <PropertyRef Name="FlightID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Crew_Sotrudniki">
+    <End Role="Sotrudniki" Type="Self.Sotrudniki" Multiplicity="1" />
+    <End Role="Crew" Type="Self.Crew" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Sotrudniki">
+        <PropertyRef Name="SotrudnikiID" />
+      </Principal>
+      <Dependent Role="Crew">
+        <PropertyRef Name="SotrudnikiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_EmailNotification_EmailNotificationType">
+    <End Role="EmailNotificationType" Type="Self.EmailNotificationType" Multiplicity="1" />
+    <End Role="EmailNotification" Type="Self.EmailNotification" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="EmailNotificationType">
+        <PropertyRef Name="EmailNotificationTypeID" />
+      </Principal>
+      <Dependent Role="EmailNotification">
+        <PropertyRef Name="EmailNotificationTypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Flight_RaspisanieFlight">
+    <End Role="RaspisanieFlight" Type="Self.RaspisanieFlight" Multiplicity="1" />
+    <End Role="Flight" Type="Self.Flight" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RaspisanieFlight">
+        <PropertyRef Name="RaspisanieFlightID" />
+      </Principal>
+      <Dependent Role="Flight">
+        <PropertyRef Name="RaspisanieFlightID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Flight_Route">
+    <End Role="Route" Type="Self.Route" Multiplicity="1" />
+    <End Role="Flight" Type="Self.Flight" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Route">
+        <PropertyRef Name="RouteID" />
+      </Principal>
+      <Dependent Role="Flight">
+        <PropertyRef Name="RouteID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Flight_StatusFlight">
+    <End Role="StatusFlight" Type="Self.StatusFlight" Multiplicity="1" />
+    <End Role="Flight" Type="Self.Flight" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="StatusFlight">
+        <PropertyRef Name="StatusFlightID" />
+      </Principal>
+      <Dependent Role="Flight">
+        <PropertyRef Name="StatusFlightID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_StatistikaProdaz_Flight">
+    <End Role="Flight" Type="Self.Flight" Multiplicity="1" />
+    <End Role="StatistikaProdaz" Type="Self.StatistikaProdaz" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flight">
+        <PropertyRef Name="FlightID" />
+      </Principal>
+      <Dependent Role="StatistikaProdaz">
+        <PropertyRef Name="FlightID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Ticket_Flight">
+    <End Role="Flight" Type="Self.Flight" Multiplicity="1" />
+    <End Role="Ticket" Type="Self.Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flight">
+        <PropertyRef Name="FlightID" />
+      </Principal>
+      <Dependent Role="Ticket">
+        <PropertyRef Name="FlightID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Payment_MethodPayment">
+    <End Role="MethodPayment" Type="Self.MethodPayment" Multiplicity="1" />
+    <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MethodPayment">
+        <PropertyRef Name="MethodPaymentID" />
+      </Principal>
+      <Dependent Role="Payment">
+        <PropertyRef Name="MethodPaymentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Skidka_NameTypeSkidka">
+    <End Role="NameTypeSkidka" Type="Self.NameTypeSkidka" Multiplicity="1" />
+    <End Role="Skidka" Type="Self.Skidka" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NameTypeSkidka">
+        <PropertyRef Name="NameTypeSkidkaID" />
+      </Principal>
+      <Dependent Role="Skidka">
+        <PropertyRef Name="NameTypeSkidkaID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ObsluzivaneOborudovania_Oborudovanie">
+    <End Role="Oborudovanie" Type="Self.Oborudovanie" Multiplicity="1" />
+    <End Role="ObsluzivaneOborudovania" Type="Self.ObsluzivaneOborudovania" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Oborudovanie">
+        <PropertyRef Name="OborudovanieID" />
+      </Principal>
+      <Dependent Role="ObsluzivaneOborudovania">
+        <PropertyRef Name="OborudovanieID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ObsluzhAirplane_Sotrudniki">
+    <End Role="Sotrudniki" Type="Self.Sotrudniki" Multiplicity="1" />
+    <End Role="ObsluzhAirplane" Type="Self.ObsluzhAirplane" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Sotrudniki">
+        <PropertyRef Name="SotrudnikiID" />
+      </Principal>
+      <Dependent Role="ObsluzhAirplane">
+        <PropertyRef Name="SotrudnikiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ObsluzhAirplane_TypeObsluzhAirplane">
+    <End Role="TypeObsluzhAirplane" Type="Self.TypeObsluzhAirplane" Multiplicity="1" />
+    <End Role="ObsluzhAirplane" Type="Self.ObsluzhAirplane" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TypeObsluzhAirplane">
+        <PropertyRef Name="TypeObsluzhAirplaneID" />
+      </Principal>
+      <Dependent Role="ObsluzhAirplane">
+        <PropertyRef Name="TypeObsluzhAirplaneID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ObsluzivaneOborudovania_ObsluzhAirplane">
+    <End Role="ObsluzhAirplane" Type="Self.ObsluzhAirplane" Multiplicity="1" />
+    <End Role="ObsluzivaneOborudovania" Type="Self.ObsluzivaneOborudovania" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ObsluzhAirplane">
+        <PropertyRef Name="ObsluzhAirplaneID" />
+      </Principal>
+      <Dependent Role="ObsluzivaneOborudovania">
+        <PropertyRef Name="ObsluzhAirplaneID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Payment_Ticket">
+    <End Role="Ticket" Type="Self.Ticket" Multiplicity="1" />
+    <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Ticket">
+        <PropertyRef Name="TicketID" />
+      </Principal>
+      <Dependent Role="Payment">
+        <PropertyRef Name="TicketID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Sotrudniki_SotrudnikiPosition">
+    <End Role="SotrudnikiPosition" Type="Self.SotrudnikiPosition" Multiplicity="1" />
+    <End Role="Sotrudniki" Type="Self.Sotrudniki" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SotrudnikiPosition">
+        <PropertyRef Name="SotrudnikiPositionID" />
+      </Principal>
+      <Dependent Role="Sotrudniki">
+        <PropertyRef Name="SotrudnikiPositionID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Sotrudniki_UserAcc">
+    <End Role="UserAcc" Type="Self.UserAcc" Multiplicity="1" />
+    <End Role="Sotrudniki" Type="Self.Sotrudniki" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UserAcc">
+        <PropertyRef Name="UserAccID" />
+      </Principal>
+      <Dependent Role="Sotrudniki">
+        <PropertyRef Name="UserAccID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="AirlineEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Airplane" EntityType="Self.Airplane" />
+    <EntitySet Name="Airport" EntityType="Self.Airport" />
+    <EntitySet Name="Bronirovanie" EntityType="Self.Bronirovanie" />
+    <EntitySet Name="Client" EntityType="Self.Client" />
+    <EntitySet Name="Crew" EntityType="Self.Crew" />
+    <EntitySet Name="EmailNotification" EntityType="Self.EmailNotification" />
+    <EntitySet Name="EmailNotificationType" EntityType="Self.EmailNotificationType" />
+    <EntitySet Name="Flight" EntityType="Self.Flight" />
+    <EntitySet Name="MethodPayment" EntityType="Self.MethodPayment" />
+    <EntitySet Name="NameTypeSkidka" EntityType="Self.NameTypeSkidka" />
+    <EntitySet Name="Oborudovanie" EntityType="Self.Oborudovanie" />
+    <EntitySet Name="ObsluzhAirplane" EntityType="Self.ObsluzhAirplane" />
+    <EntitySet Name="ObsluzivaneOborudovania" EntityType="Self.ObsluzivaneOborudovania" />
+    <EntitySet Name="Payment" EntityType="Self.Payment" />
+    <EntitySet Name="RaspisanieFlight" EntityType="Self.RaspisanieFlight" />
+    <EntitySet Name="Route" EntityType="Self.Route" />
+    <EntitySet Name="Skidka" EntityType="Self.Skidka" />
+    <EntitySet Name="Sotrudniki" EntityType="Self.Sotrudniki" />
+    <EntitySet Name="SotrudnikiPosition" EntityType="Self.SotrudnikiPosition" />
+    <EntitySet Name="StatistikaProdaz" EntityType="Self.StatistikaProdaz" />
+    <EntitySet Name="StatusAirplane" EntityType="Self.StatusAirplane" />
+    <EntitySet Name="StatusBronirovanie" EntityType="Self.StatusBronirovanie" />
+    <EntitySet Name="StatusFlight" EntityType="Self.StatusFlight" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <EntitySet Name="Ticket" EntityType="Self.Ticket" />
+    <EntitySet Name="TypeObsluzhAirplane" EntityType="Self.TypeObsluzhAirplane" />
+    <EntitySet Name="UserAcc" EntityType="Self.UserAcc" />
+    <AssociationSet Name="FK_Airplane_StatusAirplane" Association="Self.FK_Airplane_StatusAirplane">
+      <End Role="StatusAirplane" EntitySet="StatusAirplane" />
+      <End Role="Airplane" EntitySet="Airplane" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Flight_Airplane" Association="Self.FK_Flight_Airplane">
+      <End Role="Airplane" EntitySet="Airplane" />
+      <End Role="Flight" EntitySet="Flight" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ObsluzhAirplane_Airplane" Association="Self.FK_ObsluzhAirplane_Airplane">
+      <End Role="Airplane" EntitySet="Airplane" />
+      <End Role="ObsluzhAirplane" EntitySet="ObsluzhAirplane" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Route_Airport" Association="Self.FK_Route_Airport">
+      <End Role="Airport" EntitySet="Airport" />
+      <End Role="Route" EntitySet="Route" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Route_Airport1" Association="Self.FK_Route_Airport1">
+      <End Role="Airport" EntitySet="Airport" />
+      <End Role="Route" EntitySet="Route" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Bronirovanie_Client" Association="Self.FK_Bronirovanie_Client">
+      <End Role="Client" EntitySet="Client" />
+      <End Role="Bronirovanie" EntitySet="Bronirovanie" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Bronirovanie_Flight" Association="Self.FK_Bronirovanie_Flight">
+      <End Role="Flight" EntitySet="Flight" />
+      <End Role="Bronirovanie" EntitySet="Bronirovanie" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Bronirovanie_StatusBronirovanie" Association="Self.FK_Bronirovanie_StatusBronirovanie">
+      <End Role="StatusBronirovanie" EntitySet="StatusBronirovanie" />
+      <End Role="Bronirovanie" EntitySet="Bronirovanie" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Client_Skidka" Association="Self.FK_Client_Skidka">
+      <End Role="Skidka" EntitySet="Skidka" />
+      <End Role="Client" EntitySet="Client" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Client_UserAcc" Association="Self.FK_Client_UserAcc">
+      <End Role="UserAcc" EntitySet="UserAcc" />
+      <End Role="Client" EntitySet="Client" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EmailNotification_Client" Association="Self.FK_EmailNotification_Client">
+      <End Role="Client" EntitySet="Client" />
+      <End Role="EmailNotification" EntitySet="EmailNotification" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_Client" Association="Self.FK_Ticket_Client">
+      <End Role="Client" EntitySet="Client" />
+      <End Role="Ticket" EntitySet="Ticket" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Crew_Flight" Association="Self.FK_Crew_Flight">
+      <End Role="Flight" EntitySet="Flight" />
+      <End Role="Crew" EntitySet="Crew" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Crew_Sotrudniki" Association="Self.FK_Crew_Sotrudniki">
+      <End Role="Sotrudniki" EntitySet="Sotrudniki" />
+      <End Role="Crew" EntitySet="Crew" />
+    </AssociationSet>
+    <AssociationSet Name="FK_EmailNotification_EmailNotificationType" Association="Self.FK_EmailNotification_EmailNotificationType">
+      <End Role="EmailNotificationType" EntitySet="EmailNotificationType" />
+      <End Role="EmailNotification" EntitySet="EmailNotification" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Flight_RaspisanieFlight" Association="Self.FK_Flight_RaspisanieFlight">
+      <End Role="RaspisanieFlight" EntitySet="RaspisanieFlight" />
+      <End Role="Flight" EntitySet="Flight" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Flight_Route" Association="Self.FK_Flight_Route">
+      <End Role="Route" EntitySet="Route" />
+      <End Role="Flight" EntitySet="Flight" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Flight_StatusFlight" Association="Self.FK_Flight_StatusFlight">
+      <End Role="StatusFlight" EntitySet="StatusFlight" />
+      <End Role="Flight" EntitySet="Flight" />
+    </AssociationSet>
+    <AssociationSet Name="FK_StatistikaProdaz_Flight" Association="Self.FK_StatistikaProdaz_Flight">
+      <End Role="Flight" EntitySet="Flight" />
+      <End Role="StatistikaProdaz" EntitySet="StatistikaProdaz" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Ticket_Flight" Association="Self.FK_Ticket_Flight">
+      <End Role="Flight" EntitySet="Flight" />
+      <End Role="Ticket" EntitySet="Ticket" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Payment_MethodPayment" Association="Self.FK_Payment_MethodPayment">
+      <End Role="MethodPayment" EntitySet="MethodPayment" />
+      <End Role="Payment" EntitySet="Payment" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Skidka_NameTypeSkidka" Association="Self.FK_Skidka_NameTypeSkidka">
+      <End Role="NameTypeSkidka" EntitySet="NameTypeSkidka" />
+      <End Role="Skidka" EntitySet="Skidka" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ObsluzivaneOborudovania_Oborudovanie" Association="Self.FK_ObsluzivaneOborudovania_Oborudovanie">
+      <End Role="Oborudovanie" EntitySet="Oborudovanie" />
+      <End Role="ObsluzivaneOborudovania" EntitySet="ObsluzivaneOborudovania" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ObsluzhAirplane_Sotrudniki" Association="Self.FK_ObsluzhAirplane_Sotrudniki">
+      <End Role="Sotrudniki" EntitySet="Sotrudniki" />
+      <End Role="ObsluzhAirplane" EntitySet="ObsluzhAirplane" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ObsluzhAirplane_TypeObsluzhAirplane" Association="Self.FK_ObsluzhAirplane_TypeObsluzhAirplane">
+      <End Role="TypeObsluzhAirplane" EntitySet="TypeObsluzhAirplane" />
+      <End Role="ObsluzhAirplane" EntitySet="ObsluzhAirplane" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ObsluzivaneOborudovania_ObsluzhAirplane" Association="Self.FK_ObsluzivaneOborudovania_ObsluzhAirplane">
+      <End Role="ObsluzhAirplane" EntitySet="ObsluzhAirplane" />
+      <End Role="ObsluzivaneOborudovania" EntitySet="ObsluzivaneOborudovania" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Payment_Ticket" Association="Self.FK_Payment_Ticket">
+      <End Role="Ticket" EntitySet="Ticket" />
+      <End Role="Payment" EntitySet="Payment" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Sotrudniki_SotrudnikiPosition" Association="Self.FK_Sotrudniki_SotrudnikiPosition">
+      <End Role="SotrudnikiPosition" EntitySet="SotrudnikiPosition" />
+      <End Role="Sotrudniki" EntitySet="Sotrudniki" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Sotrudniki_UserAcc" Association="Self.FK_Sotrudniki_UserAcc">
+      <End Role="UserAcc" EntitySet="UserAcc" />
+      <End Role="Sotrudniki" EntitySet="Sotrudniki" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

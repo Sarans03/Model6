@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5b514b2558584d74b2fd1f0df1aa71c5" Name="Diagram1" ZoomLevel="25">
+        <EntityTypeShape EntityType="AirlineModel.Airplane" Width="1.5" PointX="3" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Airport" Width="1.5" PointX="0.75" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Bronirovanie" Width="1.5" PointX="7.5" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Client" Width="1.5" PointX="5.25" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Crew" Width="1.5" PointX="7.5" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.EmailNotification" Width="1.5" PointX="7.5" PointY="20.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.EmailNotificationType" Width="1.5" PointX="5.25" PointY="25.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Flight" Width="1.5" PointX="5.25" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.MethodPayment" Width="1.5" PointX="10.5" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.NameTypeSkidka" Width="1.5" PointX="0.75" PointY="21.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Oborudovanie" Width="1.5" PointX="10.5" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.ObsluzhAirplane" Width="1.5" PointX="10.5" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.ObsluzivaneOborudovania" Width="1.5" PointX="12.75" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Payment" Width="1.5" PointX="12.75" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.RaspisanieFlight" Width="1.5" PointX="3" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Route" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Skidka" Width="1.5" PointX="3" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Sotrudniki" Width="1.5" PointX="5.25" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.SotrudnikiPosition" Width="1.5" PointX="3" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.StatistikaProdaz" Width="1.5" PointX="7.5" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.StatusAirplane" Width="1.5" PointX="0.75" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.StatusBronirovanie" Width="1.5" PointX="5.25" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.StatusFlight" Width="1.5" PointX="3" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.sysdiagrams" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.Ticket" Width="1.5" PointX="10.5" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.TypeObsluzhAirplane" Width="1.5" PointX="8.25" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AirlineModel.UserAcc" Width="1.5" PointX="3" PointY="17.25" IsExpanded="true" />
+        <AssociationConnector Association="AirlineModel.FK_Airplane_StatusAirplane" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Flight_Airplane" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_ObsluzhAirplane_Airplane" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Route_Airport" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Route_Airport1" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Bronirovanie_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Bronirovanie_Flight" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Bronirovanie_StatusBronirovanie" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Client_Skidka" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Client_UserAcc" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_EmailNotification_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Ticket_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Crew_Flight" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Crew_Sotrudniki" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_EmailNotification_EmailNotificationType" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Flight_RaspisanieFlight" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Flight_Route" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Flight_StatusFlight" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_StatistikaProdaz_Flight" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Ticket_Flight" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Payment_MethodPayment" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Skidka_NameTypeSkidka" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_ObsluzivaneOborudovania_Oborudovanie" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_ObsluzhAirplane_Sotrudniki" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_ObsluzhAirplane_TypeObsluzhAirplane" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_ObsluzivaneOborudovania_ObsluzhAirplane" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Payment_Ticket" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Sotrudniki_SotrudnikiPosition" ManuallyRouted="false" />
+        <AssociationConnector Association="AirlineModel.FK_Sotrudniki_UserAcc" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
