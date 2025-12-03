@@ -7,8 +7,24 @@
       "RelativeMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|solutionrelative:pz-3\\pages\\autho.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|c:\\ivanov\\syrenova_pz3\\pz-3\\pz-3\\pages\\autho.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\pz-3\\pages\\autho.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|solutionrelative:pz-3\\pages\\autho.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|c:\\ivanov\\syrenova_pz3\\pz-3\\pz-3\\pages\\client.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|solutionrelative:pz-3\\pages\\client.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|c:\\ivanov\\syrenova_pz3\\pz-3\\pz-3\\pages\\client.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|solutionrelative:pz-3\\pages\\client.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|c:\\ivanov\\syrenova_pz3\\pz-3\\pz-3\\pages\\employeepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|solutionrelative:pz-3\\pages\\employeepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|c:\\ivanov\\syrenova_pz3\\pz-3\\pz-3\\pages\\employeepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{66DC3AED-BF6A-4D17-9142-59B0CFAF33C9}|PZ-3\\PZ-3.csproj|solutionrelative:pz-3\\pages\\employeepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,11 +34,61 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "EmployeePage.xaml.cs",
+              "DocumentMoniker": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\EmployeePage.xaml.cs",
+              "RelativeDocumentMoniker": "PZ-3\\Pages\\EmployeePage.xaml.cs",
+              "ToolTip": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\EmployeePage.xaml.cs",
+              "RelativeToolTip": "PZ-3\\Pages\\EmployeePage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T19:13:12.922Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EmployeePage.xaml",
+              "DocumentMoniker": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\EmployeePage.xaml",
+              "RelativeDocumentMoniker": "PZ-3\\Pages\\EmployeePage.xaml",
+              "ToolTip": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\EmployeePage.xaml",
+              "RelativeToolTip": "PZ-3\\Pages\\EmployeePage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-12-02T19:11:04.124Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Client.xaml.cs",
+              "DocumentMoniker": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\Client.xaml.cs",
+              "RelativeDocumentMoniker": "PZ-3\\Pages\\Client.xaml.cs",
+              "ToolTip": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\Client.xaml.cs",
+              "RelativeToolTip": "PZ-3\\Pages\\Client.xaml.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAswGAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T18:35:44.379Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Client.xaml",
+              "DocumentMoniker": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\Client.xaml",
+              "RelativeDocumentMoniker": "PZ-3\\Pages\\Client.xaml",
+              "ToolTip": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\Client.xaml",
+              "RelativeToolTip": "PZ-3\\Pages\\Client.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-12-02T18:31:56.372Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -32,7 +98,7 @@
               "RelativeDocumentMoniker": "PZ-3\\Pages\\Autho.xaml.cs",
               "ToolTip": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\Autho.xaml.cs",
               "RelativeToolTip": "PZ-3\\Pages\\Autho.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAANQAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-02T18:13:57.164Z",
               "EditorCaption": ""
@@ -43,8 +109,8 @@
               "Title": "Autho.xaml",
               "DocumentMoniker": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\Autho.xaml",
               "RelativeDocumentMoniker": "PZ-3\\Pages\\Autho.xaml",
-              "ToolTip": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\Autho.xaml*",
-              "RelativeToolTip": "PZ-3\\Pages\\Autho.xaml*",
+              "ToolTip": "C:\\Ivanov\\Syrenova_PZ3\\PZ-3\\PZ-3\\Pages\\Autho.xaml",
+              "RelativeToolTip": "PZ-3\\Pages\\Autho.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2025-12-02T18:11:52.308Z",
               "EditorCaption": ""

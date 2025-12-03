@@ -25,4 +25,6 @@ C:\Ivanov\Syrenova_PZ3\PZ-3\PZ-3\bin\Debug\EntityFramework.xml
 C:\Ivanov\Syrenova_PZ3\PZ-3\PZ-3\bin\Debug\EntityFramework.SqlServer.xml
 C:\Ivanov\Syrenova_PZ3\PZ-3\PZ-3\obj\Debug\PZ-3.csproj.Up2Date
 C:\Ivanov\Syrenova_PZ3\PZ-3\PZ-3\bin\Debug\App.config
+C:\Ivanov\Syrenova_PZ3\PZ-3\PZ-3\obj\Debug\Pages\EmployeePage.g.cs
+C:\Ivanov\Syrenova_PZ3\PZ-3\PZ-3\obj\Debug\Pages\EmployeePage.baml
 C:\Ivanov\Syrenova_PZ3\PZ-3\PZ-3\obj\Debug\PZ-3.exe.config

@@ -9,6 +9,13 @@
       Title="Client">
 
     <Grid>
-        
+        <TextBlock x:Name="tbGreeting" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Top" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Margin="0,20,0,0" 
+                   TextWrapping="Wrap" 
+                   TextAlignment="Center"/>
     </Grid>
 </Page>

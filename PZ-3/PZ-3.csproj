@@ -164,6 +164,9 @@
     <Compile Include="Model\UserAcc.cs">
       <DependentUpon>AirlineModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Pages\EmployeePage.xaml.cs">
+      <DependentUpon>EmployeePage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Services\CaptchaGenerator.cs" />
     <Compile Include="Services\PasswordHasher.cs" />
     <Page Include="MainWindow.xaml">
@@ -184,6 +187,9 @@
     </Page>
     <Page Include="Pages\Client.xaml">
       <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\EmployeePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
